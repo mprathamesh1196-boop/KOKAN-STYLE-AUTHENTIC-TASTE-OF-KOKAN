@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f34">
+<title>Kokan Style | Authentic Taste of Kokan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.hero-image{background-image:url("assets/konkan-home-hero.png")}.product-foot.no-price{justify-content:flex-end}.shop-story-banner{display:block;width:100%;height:auto;margin:0 0 32px}.mango-poster{padding:40px 6%;background:#fffdf8}.mango-poster img{display:block;width:100%;max-width:936px;height:auto;margin:0 auto}</style>
+</head>
+<body>
+<div class="announcement">🌴 Celebrating the flavours, crafts & culture of the Konkan coast <span>Free shipping on orders above ₹999*</span></div>
+<header class="header">
+ <a class="logo" href="#"><span class="logo-icon">🌿</span><span>KOKAN <b>STYLE</b><small>AUTHENTIC TASTE OF KOKAN</small></span></a>
+ <button class="hamburger" id="hamburger">☰</button>
+ <nav id="nav"><a href="#home">Home</a><a href="#products">Products</a><a href="#products">Shop All</a><a href="#sellers">Sell on Kokan Style</a><a href="#about">About Us</a></nav>
+ <div class="head-actions"><button id="searchFocus" class="search-icon">⌕</button><button id="accountBtn" class="account-btn">Sign in</button><button id="cartBtn" class="cart-btn">Bag <span id="cartCount">0</span></button></div>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-content"><p class="kicker">DISCOVER THE KONKAN • SHOP LOCAL</p><h1>The spirit of Kokan.<br><em>Delivered to you.</em></h1><p>Shop authentic products from the Konkan coast — from farm-fresh favourites and traditional foods to handmade crafts and local treasures.</p><div class="hero-buttons"><a class="btn primary" href="#products">EXPLORE PRODUCTS <span>→</span></a><a class="btn outline" href="#sellers">BECOME A SELLER</a></div><div class="hero-proof"><span>✦</span> Supporting local farmers, makers & businesses</div></div><div class="hero-image"><div class="hero-caption"><b>ROOTED IN KONKAN</b><small>Local stories. Authentic finds.</small></div></div><div class="round-seal">MADE WITH<br><b>KOKAN</b><br>PRIDE</div></section>
+<section class="benefits"><div><i>🌱</i><span><b>Local sellers</b><small>Shop from Konkan makers</small></span></div><div><i>🧺</i><span><b>Authentic finds</b><small>Regional products & crafts</small></span></div><div><i>📦</i><span><b>Careful delivery</b><small>From sellers to your door</small></span></div><div><i>🤝</i><span><b>Community first</b><small>Helping local businesses grow</small></span></div></section>
+
+<section class="shop-wrap" id="products"><div class="section"><img class="shop-story-banner" src="assets/konkan-story-banner.png" alt="कोकणची गोष्ट — स्थानिक शेतकरी, अस्सल कोकणी उत्पादने आणि गुणवत्तेची हमी"><div class="section-head shop-head"><div><p class="kicker">HANDPICKED FROM THE KONKAN</p><h2>कोकणातील खास उत्पादने</h2></div><div class="shop-controls"><input id="search" type="search" placeholder="Search products..."><select id="sort"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div></div>
+<div class="filters" id="filters"><button class="active" data-cat="All">All Products</button><button data-cat="Fruits">Fruits</button><button data-cat="Dry Fruits">Dry Fruits</button><button data-cat="Seafood">🐟 Dried Fish</button><button data-cat="Kokum Sarbat">Kokum Sarbat</button><button data-cat="Coconut Oil">Coconut Oil</button><button data-cat="Konkan Sweets">Konkan Sweets</button><button data-cat="Spices">Spices</button><button data-cat="Handicrafts">Handicrafts</button></div>
+<div class="product-grid" id="productGrid"></div><p id="noResults" class="no-results" hidden>No matching products found.</p></div></section>
+
+<section class="seller-section" id="sellers"><div class="seller-photo"></div><div class="seller-copy"><p class="kicker">GROW WITH KOKAN STYLE</p><h2>Are you a farmer,<br>maker or local seller?</h2><p>Bring your products to customers across India. Join our growing marketplace and showcase the best of your village, craft and business.</p><ul><li>Showcase your own products</li><li>Reach customers beyond your town</li><li>Build your brand with Kokan Style</li></ul><button class="btn primary" id="sellerBtn">REGISTER AS A SELLER →</button></div></section>
+
+<section class="about section" id="about"><p class="kicker">OUR PURPOSE</p><h2>One marketplace. Countless Kokan stories.</h2><p>Kokan Style is imagined as a home for the products, people and traditions of Maharashtra's Konkan region. We bring farmers, artisans, small businesses and customers together through one online marketplace.</p><div class="about-stats"><div><b>6</b><small>Konkan product types</small></div><div><b>Local</b><small>Farmers & makers</small></div><div><b>One</b><small>Kokan community</small></div></div></section>
+<section class="newsletter"><p class="kicker">A LITTLE KOKAN IN YOUR INBOX</p><h2>Discover something authentic.</h2><form id="newsletter"><input type="email" placeholder="Your email address" required><button>SUBSCRIBE →</button></form><small id="newsMsg">New arrivals, local stories and marketplace updates.</small></section>
+<section class="mango-poster" aria-label="Alphonso mangoes coming soon"><img src="assets/alphonso-coming-soon.png" alt="Alphonso Mangoes: Taste of Paradise — coming soon"></section>
+</main>
+<footer><div class="foot-brand"><a class="logo light" href="#"><span class="logo-icon">🌿</span><span>KOKAN <b>STYLE</b><small>AUTHENTIC TASTE OF KOKAN</small></span></a><p>Celebrating the products, people and culture of the Konkan coast.</p></div><div><b>Marketplace</b><a href="#products">Shop all products</a><a href="#products">Products</a><a href="#sellers">Become a seller</a></div><div><b>Help</b><a href="#about">About Kokan Style</a><a href="mailto:hello@kokanstyle.example">Contact</a><a href="#about">FAQs</a></div><div><b>Languages</b><p>English · मराठी · हिन्दी</p><p>Made with ♥ for Kokan</p></div><div class="copyright">© 2026 Kokan Style. All rights reserved. <span>Authentic taste and treasures of Kokan.</span></div></footer>
+
+<div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h3>Your Shopping Bag</h3><button id="closeDrawer">✕</button></div><div id="cartItems" class="cart-items"><p class="empty-cart">Your bag is empty. Explore Kokan products!</p></div><div class="drawer-total"><div><span>Subtotal</span><b id="subtotal">₹0</b></div><button class="btn primary" id="checkout">PROCEED TO CHECKOUT →</button><small>Demo storefront. Payment and order processing are not connected.</small></div></aside>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modalClose">✕</button><p class="kicker" id="modalKicker">WELCOME TO KOKAN STYLE</p><h3 id="modalTitle">Join our marketplace</h3><p id="modalText">This demo form shows the intended registration flow. Connect it to your backend to collect applications.</p><form id="modalForm"><input id="modalName" placeholder="Your name" required><input id="modalEmail" type="email" placeholder="Email address" required><input id="modalPhone" placeholder="Phone number"><select id="sellerType"><option>Farmer</option><option>Artisan / Handicraft maker</option><option>Local shop / Manufacturer</option><option>Other seller</option></select><button class="btn primary">SUBMIT INTEREST →</button></form><small id="modalMsg"></small></div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script>
+</body></html>
