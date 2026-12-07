@@ -73,7 +73,7 @@ fruitVadiBuyButton.setAttribute("aria-label","आताच खरेदी क�
 fruitVadiBuyButton.addEventListener("click",()=>openCollection(15));
 promoSlides[2].appendChild(fruitVadiBuyButton);
 function stopPromoAutoplay(){window.clearInterval(promoTimer);}
-function startPromoAutoplay(){stopPromoAutoplay();if(promoSlider.classList.contains("is-open")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)promoTimer=window.setInterval(()=>showPromoSlide(promoIndex+1),6500);}
+function startPromoAutoplay(){stopPromoAutoplay();if(promoSlider.classList.contains("is-open")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)promoTimer=window.setInterval(()=>showPromoSlide(promoIndex+1),3000);}
 promoSlider.addEventListener("mouseenter",stopPromoAutoplay);
 promoSlider.addEventListener("mouseleave",startPromoAutoplay);
 promoSlider.addEventListener("focusin",stopPromoAutoplay);
@@ -85,7 +85,7 @@ function openCollection(id){let product=products.find(item=>item.id===id);if(!pr
 function closeCollection(scrollToProducts=true){$("collectionView").hidden=true;$("products").classList.remove("collection-open");activeCollectionId=null;render();if(scrollToProducts)$("products").scrollIntoView({behavior:"smooth"});}
 $("productGrid").addEventListener("click",event=>{let button=event.target.closest("[data-product-group]");if(button)openCollection(Number(button.dataset.productGroup));});
 $("collectionBack").onclick=()=>closeCollection();
-document.querySelector('#nav a[href="#home"]').addEventListener("click",()=>{if(activeCollectionId!==null)closeCollection(false);});
+document.querySelectorAll('#nav a[href="#home"],.logo[href="#"]').forEach(link=>link.addEventListener("click",()=>{if(activeCollectionId!==null)closeCollection(false);}));
 function add(id){cart[id]=(cart[id]||0)+1;updateCart();toast("Added to your shopping bag");}
 function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();}
 function updateCart(){let entries=Object.entries(cart),count=entries.reduce((n,[,q])=>n+q,0),total=0;$("cartCount").textContent=count;$("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.price*q;return `<div class="cart-row"><div><b>${p.name}</b><small>₹${p.price} · ${p.unit}</small></div><div class="qty"><button onclick="qty(${id},-1)">−</button><b>${q}</b><button onclick="qty(${id},1)">+</button></div></div>`}).join(""):'<p class="empty-cart">Your bag is empty. Explore Kokan products!</p>';$("subtotal").textContent="₹"+total;}
