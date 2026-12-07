@@ -5,7 +5,8 @@ This ZIP contains a responsive marketplace website concept for products from the
 FILES
 - index.html: Main website
 - style.css: Responsive design and styling
-- app.js: Product catalogue, category filters, search, sorting, demo cart and demo forms
+- collection-page.css: Nested collection page and homepage promo slider styles
+- app.js: Product catalogue, collection pages, search, sorting, demo cart and demo forms
 
 RUN
 1. Extract the ZIP.
@@ -14,15 +15,18 @@ RUN
 
 INCLUDED FRONTEND FEATURES
 - Kokan Style branding and homepage
+- Homepage hero slideshow featuring the Konkan products, Amba Poli and Fruit Vadi banners, without side arrows
+- Fruit Vadi banner's Buy Now area opens its product collection; decorative slide dots are removed
 - 6 featured Konkan products with local product photos
 - Kokum sherbet collection with kokum, hapus mango, kairi panhe, jackfruit, guava, jamun and coconut
 - Dry Fruits includes plain, Shezwan, masala and roasted cashew products
-- Home features Kokan masale separately; the Spices filter lists Malvani masala, turmeric, red chilli, coriander, cumin and black pepper powders
+- Spices collection includes Kokan masale, Malvani masala, turmeric, red chilli, coriander, cumin and black pepper powders
 - Sample product catalogue across food, farm, seafood, crafts, home and clothing
 - Dried seafood (सुकं मच्छी) product with a local photo
-- Dried Fish filter displays six named varieties; the general dried fish product remains on Home/All Products only
-- Coconut Oil filter includes sesame, coconut and peanut oil varieties; the new varieties stay out of All Products
-- Category filtering, search and price sorting
+- Seafood collection includes six dried fish varieties
+- Coconut Oil collection includes sesame, coconut and peanut oil varieties
+- Click a featured product to open its collection page with all matching products, prices and add-to-bag controls
+- Search and price sorting on the featured products and collection pages
 - Shopping bag with quantity controls and subtotal
 - Seller registration interest form
 - Customer sign-in placeholder

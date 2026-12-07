@@ -3,7 +3,7 @@ const products=[
 {id:2,name:"काजू",cat:"Dry Fruits",price:350,unit:"२५० ग्रॅम",tag:"POPULAR",desc:"कोकणातील निवडक दर्जेदार काजू.",img:"assets/cashew-plain-premium.png"},
 {id:3,name:"कोकम सरबत",cat:"Kokum Sarbat",price:190,unit:"५०० मिली",tag:"KOKUM SHERBET",desc:"कोकमापासून तयार केलेले पारंपरिक आंबट-गोड सरबत.",img:"assets/sherbet-kokum.png"},
 {id:4,name:"मालवणी मसाला",cat:"Spices",spiceOnly:true,price:180,unit:"१०० ग्रॅम",tag:"MALVANI MASALA",desc:"कोकणातील पारंपरिक मालवणी मसाला.",img:"assets/spice-malvani.png"},
-{id:5,name:"नारळ तेल",homeName:"तेल",cat:"Coconut Oil",price:260,unit:"५०० मिली",tag:"EVERYDAY ESSENTIAL",desc:"कोकणातील खोबरेल तेल.",img:"assets/konkan-coconut.jpg"},
+{id:5,name:"नारळ तेल",homeName:"तेल",cat:"Coconut Oil",price:260,unit:"५०० मिली",tag:"EVERYDAY ESSENTIAL",desc:"कोकणातील खोबरेल तेल.",img:"assets/oil-coconut-kokan-swodh.png"},
 {id:6,name:"हस्तकला आणि इतर वस्तू",cat:"Handicrafts",price:550,unit:"१ नग",tag:"HANDMADE",desc:"गावठी वस्तू, लाकडी वस्तू आणि स्थानिक कला.",img:"assets/konkan-handicrafts.jpg"},
 {id:7,name:"रतांबे",cat:"Fruits",fruitOnly:true,price:160,unit:"१ किलो",tag:"KONKAN FRUIT",desc:"कोकणातील ताजे रतांबे.",img:"assets/fruit-ratambe.png"},
 {id:8,name:"जांभ",cat:"Fruits",fruitOnly:true,price:150,unit:"१ किलो",tag:"SEASONAL FRUIT",desc:"गोड, रसाळ कोकणातील जांभ.",img:"assets/fruit-jambh.png"},
@@ -46,15 +46,49 @@ const products=[
 {id:45,name:"खोबरेल तेल",cat:"Coconut Oil",coconutOilOnly:true,price:260,unit:"५०० मिली",tag:"COCONUT OIL",desc:"कोकण स्वोधचे नारळापासून तयार केलेले खोबरेल तेल.",img:"assets/oil-coconut-kokan-swodh.png"},
 {id:46,name:"शेंगदाणा तेल",cat:"Coconut Oil",coconutOilOnly:true,price:260,unit:"५०० मिली",tag:"PEANUT OIL",desc:"कोकण स्वोधचे शेंगदाण्यापासून तयार केलेले तेल.",img:"assets/oil-peanut.png"}
 ];
-let category="All",cart={};
+let cart={},activeCollectionId=null;
 const $=id=>document.getElementById(id);
-function render(){let list=products.filter(p=>(category==="All"? !p.fruitOnly&&!p.sweetsOnly&&!p.sherbetOnly&&!p.dryFruitOnly&&!p.spiceOnly&&!p.seafoodOnly&&!p.coconutOilOnly:p.cat===category&&!p.homeOnly)&&(`${p.name} ${p.cat} ${p.desc}`.toLowerCase().includes($("search").value.toLowerCase())));let s=$("sort").value;if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);$("productGrid").innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag}</span></div><div class="product-info"><span class="product-cat">${p.cat} · ${p.unit}</span><h3>${category==="All"&&p.homeName?p.homeName:p.name}</h3><p>${p.desc}</p><div class="product-foot${category==="All"?" no-price":""}">${category==="All"?"":`<span class="price">₹${p.price}</span><button class="add" onclick="add(${p.id})">ADD +</button>`}</div></div></article>`).join("");$("noResults").hidden=list.length>0;document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.dataset.cat===category));}
+const promoSlider=$("homePromoSlider");
+const konkanHeroSlide=document.createElement("div");
+konkanHeroSlide.className="promo-slide";
+konkanHeroSlide.setAttribute("role","group");
+konkanHeroSlide.setAttribute("aria-roledescription","slide");
+const konkanHeroImage=document.createElement("img");
+konkanHeroImage.src="assets/home-konkan-products.png";
+konkanHeroImage.alt="Konkan beach with mangoes, Malvani fish pickle, Kokan masala, kokum syrup and cashews";
+konkanHeroSlide.appendChild(konkanHeroImage);
+promoSlider.insertBefore(konkanHeroSlide,promoSlider.firstElementChild);
+const promoSlides=Array.from(promoSlider.querySelectorAll(".promo-slide"));
+promoSlides.forEach((slide,index)=>slide.setAttribute("aria-label",`${index+1} of ${promoSlides.length}`));
+document.querySelector(".hero-image").appendChild(promoSlider);
+$("promoPrev").remove();
+$("promoNext").remove();
+promoSlider.classList.add("is-open");
+let promoIndex=0,promoTimer;
+function showPromoSlide(index){promoIndex=(index+promoSlides.length)%promoSlides.length;promoSlides.forEach((slide,i)=>{slide.hidden=i!==promoIndex;});}
+const fruitVadiBuyButton=document.createElement("button");
+fruitVadiBuyButton.className="promo-buy-link";
+fruitVadiBuyButton.type="button";
+fruitVadiBuyButton.setAttribute("aria-label","आताच खरेदी करा — फळवडी उत्पादने");
+fruitVadiBuyButton.addEventListener("click",()=>openCollection(15));
+promoSlides[2].appendChild(fruitVadiBuyButton);
+function stopPromoAutoplay(){window.clearInterval(promoTimer);}
+function startPromoAutoplay(){stopPromoAutoplay();if(promoSlider.classList.contains("is-open")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)promoTimer=window.setInterval(()=>showPromoSlide(promoIndex+1),6500);}
+promoSlider.addEventListener("mouseenter",stopPromoAutoplay);
+promoSlider.addEventListener("mouseleave",startPromoAutoplay);
+promoSlider.addEventListener("focusin",stopPromoAutoplay);
+promoSlider.addEventListener("focusout",event=>{if(!promoSlider.contains(event.relatedTarget))startPromoAutoplay();});
+showPromoSlide(0);startPromoAutoplay();
+function groupProducts(product){return [product,...products.filter(item=>item.cat===product.cat&&item.id!==product.id)];}
+function render(){let query=$("search").value.trim().toLowerCase(),sort=$("sort").value;if(activeCollectionId===null){let list=products.filter(p=>!p.fruitOnly&&!p.sweetsOnly&&!p.sherbetOnly&&!p.dryFruitOnly&&!p.spiceOnly&&!p.seafoodOnly&&!p.coconutOilOnly).filter(p=>groupProducts(p).some(item=>`${item.name} ${item.cat} ${item.desc}`.toLowerCase().includes(query)));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);$("productGrid").innerHTML=list.map(p=>`<article class="product-card"><button class="product-image product-image-open" type="button" data-product-group="${p.id}" aria-label="View all ${p.cat} products"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag}</span></button><div class="product-info"><span class="product-cat">${p.cat} · ${p.unit}</span><h3>${p.homeName||p.name}</h3><p>${p.desc}</p></div></article>`).join("");$("noResults").hidden=list.length>0;return;}let collection=products.find(p=>p.id===activeCollectionId);let items=groupProducts(collection).filter(item=>`${item.name} ${item.cat} ${item.desc}`.toLowerCase().includes(query));if(sort==="low")items.sort((a,b)=>a.price-b.price);if(sort==="high")items.sort((a,b)=>b.price-a.price);$("collectionProducts").innerHTML=items.map(item=>`<article class="product-card"><div class="product-image collection-product-image"><img src="${item.img}" alt="${item.name}" loading="lazy"><span class="tag">${item.tag}</span></div><div class="product-info"><span class="product-cat">${item.cat} · ${item.unit}</span><h3>${item.name}</h3><p>${item.desc}</p><div class="collection-product-foot"><span class="price">₹${item.price}</span><button class="add" type="button" onclick="add(${item.id})">ADD +</button></div></div></article>`).join("");$("collectionNoResults").hidden=items.length>0;}
+function openCollection(id){let product=products.find(item=>item.id===id);if(!product)return;activeCollectionId=id;$("collectionKicker").textContent=`COLLECTION · ${product.cat.toUpperCase()}`;$("collectionTitle").textContent=`आमची ${product.homeName||product.name} कलेक्शन`;$("collectionDescription").textContent=product.desc;$("collectionView").hidden=false;$("products").classList.add("collection-open");render();$("products").scrollIntoView({behavior:"smooth"});}
+function closeCollection(){$("collectionView").hidden=true;$("products").classList.remove("collection-open");activeCollectionId=null;render();$("products").scrollIntoView({behavior:"smooth"});}
+$("productGrid").addEventListener("click",event=>{let button=event.target.closest("[data-product-group]");if(button)openCollection(Number(button.dataset.productGroup));});
+$("collectionBack").onclick=closeCollection;
 function add(id){cart[id]=(cart[id]||0)+1;updateCart();toast("Added to your shopping bag");}
 function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();}
 function updateCart(){let entries=Object.entries(cart),count=entries.reduce((n,[,q])=>n+q,0),total=0;$("cartCount").textContent=count;$("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.price*q;return `<div class="cart-row"><div><b>${p.name}</b><small>₹${p.price} · ${p.unit}</small></div><div class="qty"><button onclick="qty(${id},-1)">−</button><b>${q}</b><button onclick="qty(${id},1)">+</button></div></div>`}).join(""):'<p class="empty-cart">Your bag is empty. Explore Kokan products!</p>';$("subtotal").textContent="₹"+total;}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800);}
-function setCat(c){category=c;render();$("products").scrollIntoView({behavior:"smooth"});}
-document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>setCat(b.dataset.cat)));
 $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
 const drawer=$("drawer"),overlay=$("overlay");function openCart(){drawer.classList.add("open");overlay.classList.add("open")}function closeCart(){drawer.classList.remove("open");overlay.classList.remove("open")}
 $("cartBtn").onclick=openCart;$("closeDrawer").onclick=closeCart;overlay.onclick=closeCart;
