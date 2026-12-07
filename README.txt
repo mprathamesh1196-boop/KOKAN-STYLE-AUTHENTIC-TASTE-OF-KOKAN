@@ -25,7 +25,7 @@ INCLUDED FRONTEND FEATURES
 - Dried seafood (सुकं मच्छी) product with a local photo
 - Seafood collection includes six dried fish varieties
 - Coconut Oil collection includes sesame, coconut and peanut oil varieties
-- Click a featured product to open its collection page with all matching products, prices and add-to-bag controls
+- Click a featured product to open its collection page with all matching products, prices and add-to-bag controls; Home returns to the main page
 - Search and price sorting on the featured products and collection pages
 - Shopping bag with quantity controls and subtotal
 - Seller registration interest form
